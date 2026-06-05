@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise RAG Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Enterprise RAG Agent</p>
+        <h1>企业级知识库问答与 Agentic Retrieval 系统</h1>
+        <p>API-only 架构，完整接入 DeepSeek 生成、通义 Embedding 和通义 Reranker，覆盖文档解析、混合检索、RRF 融合、重排序、引用回答和评估。</p>
+      </div>
+      <div class="status" id="status">正在检查 API 状态...</div>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h2>文档写入</h2>
+        <input id="title" placeholder="文档标题" />
+        <textarea id="docText" placeholder="粘贴 Markdown、技术方案、制度规范或产品文档"></textarea>
+        <button id="ingestText">写入知识库</button>
+      </div>
+      <div class="card">
+        <h2>文件上传</h2>
+        <input id="file" type="file" accept=".txt,.md,.html,.htm,.pdf,.docx" />
+        <input id="acl" placeholder="权限标签，多个标签用逗号分隔，例如 security,rd" />
+        <button id="uploadFile">解析并索引文件</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>提问</h2>
+      <textarea id="question" placeholder="例如：系统如何通过混合检索、重排序和引用溯源降低幻觉？"></textarea>
+      <div class="row">
+        <select id="mode"><option value="agentic">Agentic RAG</option><option value="hybrid">Hybrid RAG</option></select>
+        <button id="ask">生成带引用回答</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>回答</h2>
+      <pre id="answer">等待提问...</pre>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h2>引用片段</h2>
+        <div id="citations"></div>
+      </div>
+      <div class="card">
+        <h2>检索链路</h2>
+        <pre id="trace"></pre>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
